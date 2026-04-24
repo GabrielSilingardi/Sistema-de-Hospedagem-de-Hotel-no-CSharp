@@ -3,23 +3,48 @@ using DesafioProjetoHospedagem.Models;
 
 Console.OutputEncoding = Encoding.UTF8;
 
+Console.WriteLine("====================================================");
+Console.WriteLine("Bem vindo ao Sistema de Hospedagem");
+Console.WriteLine("====================================================");
+
 // Cria os modelos de hóspedes e cadastra na lista de hóspedes
-List<Pessoa> hospedes = new List<Pessoa>();
+Reserva reserva = new Reserva();
 
-Pessoa p1 = new Pessoa(nome: "Hóspede 1");
-Pessoa p2 = new Pessoa(nome: "Hóspede 2");
+Console.Write("Insira o número de pessoas a serem hospedadas: ");
+string quantidadeDePessoas = Console.ReadLine();
+reserva.CadastrarHospedes(quantidadeDePessoas);
 
-hospedes.Add(p1);
-hospedes.Add(p2);
+Console.WriteLine("====================================================");
+Console.WriteLine("Suítes disponíveis no momento:");
+Suite suite = new Suite();
 
-// Cria a suíte
-Suite suite = new Suite(tipoSuite: "Premium", capacidade: 2, valorDiaria: 30);
+int index = 1;
+foreach (var item in suite.SuitesDisponiveis())
+{
+    if (item.Value.Capacidade < reserva.ObterQuantidadeHospedes())
+    {}
+    else
+    {
+        Console.WriteLine($"{index}. {item.Key}, Capacidade: {item.Value.Capacidade}, Valor da Diária: {item.Value.ValorDiaria:C}");
+        index += 1;
+    }
+}
 
-// Cria uma nova reserva, passando a suíte e os hóspedes
-Reserva reserva = new Reserva(diasReservados: 5);
-reserva.CadastrarSuite(suite);
-reserva.CadastrarHospedes(hospedes);
+Console.Write("\nSelecione o número correspondente da suíte: ");
+string escolha = Console.ReadLine();
+reserva.CadastrarSuite(escolha);
+
+Console.WriteLine("====================================================");
+Console.WriteLine("Clientes que hospedarem por mais de 10 dias terão desconto de 10%");
+Console.Write("Insira a quantidade de dias em que ficarão hospedados: ");
+string quantidadeDeDias = Console.ReadLine();
+
+reserva.QuantidadeDeDias(quantidadeDeDias);
 
 // Exibe a quantidade de hóspedes e o valor da diária
+Console.WriteLine("====================================================");
+Console.WriteLine("Confirmando dados...");
 Console.WriteLine($"Hóspedes: {reserva.ObterQuantidadeHospedes()}");
-Console.WriteLine($"Valor diária: {reserva.CalcularValorDiaria()}");
+Console.WriteLine($"Dias em hospedagem: {reserva.ObterDiasReservados()}");
+Console.WriteLine($"Valor diária: {reserva.CalcularValorDiaria():C}");
+Console.WriteLine($"Suite escolhida: {reserva.ObterSuiteReservada().TipoSuite}");
